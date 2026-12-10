@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dima</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- decorative SVG artwork recreating the reference frame -->
+<svg class="deco ribbon" viewBox="0 0 150 320" fill="none" aria-hidden="true">
+  <path d="M75 18 C55 -6 18 2 6 18 C22 34 52 34 75 26 C98 34 128 34 144 18 C132 2 95 -6 75 18Z" fill="#8fb4cc"/>
+  <rect x="66" y="16" width="18" height="18" rx="6" transform="rotate(20 75 25)" fill="#7fa6c2"/>
+  <path d="M68 30 C58 90 78 130 62 190 C52 228 66 262 58 300 L76 308 C84 268 72 232 82 192 C96 132 78 88 82 30Z" fill="#9dbfd6"/>
+  <path d="M84 30 C96 86 86 128 100 184 C112 232 98 266 108 300 L126 292 C116 252 128 216 114 178 C100 132 116 90 100 30Z" fill="#8fb4cc"/>
+</svg>
+
+<svg class="deco squiggle-tr" viewBox="0 0 340 220" fill="none" aria-hidden="true">
+  <path d="M120 -10 C180 30 260 10 330 60 C360 82 340 130 320 190" stroke="#22B8F0" stroke-width="5" fill="none"/>
+  <path d="M100 -10 C170 44 258 26 322 76 C348 98 328 140 306 196" stroke="#22B8F0" stroke-width="2.5" fill="none"/>
+  <path d="M120 -10 C210 10 300 30 340 80 L340 -10Z" fill="rgba(34,184,240,.18)"/>
+</svg>
+
+<svg class="deco squiggle-bl" viewBox="0 0 340 220" fill="none" aria-hidden="true">
+  <path d="M120 -10 C180 30 260 10 330 60 C360 82 340 130 320 190" stroke="#22B8F0" stroke-width="5" fill="none"/>
+  <path d="M100 -10 C170 44 258 26 322 76 C348 98 328 140 306 196" stroke="#22B8F0" stroke-width="2.5" fill="none"/>
+  <path d="M120 -10 C210 10 300 30 340 80 L340 -10Z" fill="rgba(34,184,240,.18)"/>
+</svg>
+
+<svg class="deco stars-tr" viewBox="0 0 230 150" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">
+  <path d="M60 8 L76 58 L126 74 L76 90 L60 140 L44 90 L-6 74 L44 58Z" transform="translate(14,0)"/>
+  <path d="M150 22 L162 62 L202 74 L162 86 L150 126 L138 86 L98 74 L138 62Z"/>
+  <path d="M118 96 L126 120 L150 128 L126 136 L118 160 L110 136 L86 128 L110 120Z"/>
+</svg>
+
+<svg class="deco stars-bl" viewBox="0 0 210 150" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" aria-hidden="true">
+  <path d="M52 6 L68 56 L118 72 L68 88 L52 138 L36 88 L-14 72 L36 56Z"/>
+  <path d="M124 84 L134 116 L166 126 L134 136 L124 168 L114 136 L82 126 L114 116Z"/>
+  <path d="M150 0 L162 34 L196 46 L162 32Z" transform="translate(-30,18)"/>
+</svg>
+
+<svg class="deco flower" viewBox="0 0 270 220" aria-hidden="true">
+  <ellipse cx="70" cy="150" rx="55" ry="34" fill="#7ea8c4" transform="rotate(-35 70 150)"/>
+  <ellipse cx="135" cy="80" rx="48" ry="66" fill="#8fb4cc" transform="rotate(18 135 80)"/>
+  <ellipse cx="200" cy="145" rx="52" ry="32" fill="#7ea8c4" transform="rotate(30 200 145)"/>
+  <ellipse cx="140" cy="130" rx="30" ry="42" fill="#a8c8dd"/>
+  <ellipse cx="135" cy="150" rx="16" ry="24" fill="#cfe7f5"/>
+  <path d="M132 150 L130 132 M138 150 L140 132 M126 148 L120 134 M144 148 L150 134" stroke="#5d84a3" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
+<main class="stage">
+  <div class="book-stack">
+    <div class="pages" aria-hidden="true"></div>
+    <section class="book" id="book" aria-label="For Dima">
+      <div class="spine" aria-hidden="true"></div>
+      <h1 class="title">For Dima</h1>
+      <p class="byline">by nat</p>
+
+      <div class="page-view" id="pageView">
+        <!-- page 1: cover — light blue heart in the middle -->
+        <article class="page cover-page active" data-page="1">
+          <div class="cover-art" aria-hidden="true">
+            <svg viewBox="0 0 220 190" fill="none">
+              <defs><linearGradient id="heartSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#3E8FD1" stop-opacity=".35"/></linearGradient></defs>
+              <path d="M110 168 C58 126 22 92 22 56 C22 28 44 10 70 10 C88 10 103 20 110 34 C117 20 132 10 150 10 C176 10 198 28 198 56 C198 92 162 126 110 168Z" fill="#8FD0F9"/>
+              <path d="M110 168 C58 126 22 92 22 56 C22 28 44 10 70 10 C88 10 103 20 110 34 C117 20 132 10 150 10 C176 10 198 28 198 56 C198 92 162 126 110 168Z" fill="url(#heartSheen)"/>
+              <ellipse cx="64" cy="44" rx="20" ry="12" transform="rotate(-24 64 44)" fill="#ffffff" opacity=".55"/>
+              <path d="M188 30 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5Z" fill="#DFF4FF"/>
+              <path d="M30 118 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z" fill="#DFF4FF"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- page 2: picture + text. Tap the picture frame to add a photo,
+             tap the text area and type. To set them permanently in code,
+             put a file (e.g. photo.jpg) next to index.html, set the img
+             src to it and add class "has-photo" to the figure, and type
+             your words inside the .page-text div. -->
+        <article class="page content-page" data-page="2">
+          <!-- text fills the whole page under the heading -->
+          <h2 class="page-heading" contenteditable="true" data-placeholder="Heading (optional)">Dear Dima</h2>
+          <div class="page-text" id="pageText" contenteditable="true" data-placeholder="Tap here and write…">
+            <p>Haiiii biii I know it's been 4 months and 7 days in courting and I know na I haven't done anything yet to show much I appreciate and love you, pero just you know na everytime na nag uusap tayo araw araw, I just can't help falling in love everytime.</p>
+            <p>We've been friends for 1 year and I know everything about you na before we could start anything, and if we're to meet you again with no memories, hahanapin ko ulit mga small details about you again.</p>
+            <p>I promise you bii that I would love you even if your a worm, che puro ka send nang ragebait question, pero I love it. Sorry bii kung diko bet ni mama dahil Kay cha, pero atleast bet kita:), wag na wag ka sana nang susuko pursuing your dreams kahit dimo ako makausap araw araw, kasi I would pick you everyday, that's all lang po biii love you</p>
+            <p>-nat</p>
+          </div>
+        </article>
+
+        <!-- page 3: picture up top, text in the middle, picture at the bottom -->
+        <article class="page content-page" data-page="3">
+          <figure class="page-photo photo-band photo-portrait has-photo" title="Tap to add a picture">
+            <img src="page3-top.jfif" alt="">
+            <span class="photo-hint">Tap to add a picture</span>
+            <input type="file" accept="image/*" hidden>
+          </figure>
+          <div class="page-text" contenteditable="true" data-placeholder="Tap here and write…"></div>
+          <figure class="page-photo photo-band photo-portrait has-photo" title="Tap to add a picture">
+            <img src="page3-bottom.jfif" alt="">
+            <span class="photo-hint">Tap to add a picture</span>
+            <input type="file" accept="image/*" hidden>
+          </figure>
+        </article>
+
+        <!-- page 4: picture up top, text in the middle, picture at the bottom -->
+        <article class="page content-page" data-page="4">
+          <figure class="page-photo photo-band photo-portrait has-photo" title="Tap to add a picture">
+            <img src="page4-top.jfif" alt="">
+            <span class="photo-hint">Tap to add a picture</span>
+            <input type="file" accept="image/*" hidden>
+          </figure>
+          <div class="page-text" contenteditable="true" data-placeholder="Tap here and write…"></div>
+          <figure class="page-photo photo-band photo-portrait has-photo" title="Tap to add a picture">
+            <img src="page4-bottom.jfif" alt="">
+            <span class="photo-hint">Tap to add a picture</span>
+            <input type="file" accept="image/*" hidden>
+          </figure>
+        </article>
+
+        <!-- page 5: text, then a small picture in the middle, then more text -->
+        <article class="page content-page" data-page="5">
+          <figure class="page-photo photo-small photo-portrait has-photo" title="Tap to add a picture">
+            <img src="page5-middle.jfif" alt="">
+            <span class="photo-hint">Tap to add a picture</span>
+            <input type="file" accept="image/*" hidden>
+          </figure>
+          <div class="page-text" contenteditable="true" data-placeholder="Tap here and write…"><p>i love you biii</p></div>
+        </article>
+      </div>
+
+      <!-- the flipping leaf: script.js clones the leaving/arriving pages
+           onto its front/back faces and rotates it from the spine -->
+      <div class="flip-leaf" id="flipLeaf" aria-hidden="true">
+        <div class="leaf-face leaf-front" id="leafFront"></div>
+        <div class="leaf-face leaf-back" id="leafBack"></div>
+      </div>
+
+      <button class="tap-zone prev-zone" id="prevZone" type="button" aria-label="Previous page"></button>
+      <button class="tap-zone next-zone" id="nextZone" type="button" aria-label="Next page"></button>
+
+      <nav class="book-nav" aria-label="Book pages">
+        <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="M10 6l-6 6 6 6"/></svg></button>
+        <span class="page-count" id="pageCount">1 / 5</span>
+        <button class="nav-btn" id="nextBtn" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M14 6l6 6-6 6"/></svg></button>
+      </nav>
+    </section>
+  </div>
+</main>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
+

@@ -1,0 +1,371 @@
+﻿* { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --brown:#230F08;
+    --brown-2:#33160B;
+  }
+  html,body{ min-height:100%; }
+  body{
+    font-family: Georgia, "Times New Roman", serif;
+    min-height:100vh;
+    min-height:100svh;
+    overflow-x:hidden;
+    /* blue watercolour checkerboard background, recreated from the reference image */
+    background:
+      radial-gradient(900px 600px at 85% -10%, rgba(0,174,255,.35), transparent 60%),
+      radial-gradient(800px 600px at -10% 105%, rgba(0,174,255,.30), transparent 60%),
+      repeating-conic-gradient(#9EDBFF 0% 25%, #DFF4FF 0% 50%);
+    background-size:auto,auto,44px 44px;
+    position:relative;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.55; z-index:0;
+    background:
+      radial-gradient(220px 160px at 18% 22%, rgba(255,255,255,.5), transparent 70%),
+      radial-gradient(260px 180px at 72% 38%, rgba(255,255,255,.45), transparent 70%),
+      radial-gradient(200px 200px at 42% 78%, rgba(255,255,255,.4), transparent 70%),
+      radial-gradient(300px 200px at 88% 82%, rgba(140,210,255,.5), transparent 70%),
+      radial-gradient(240px 200px at 8% 88%, rgba(120,200,255,.45), transparent 70%);
+  }
+  .deco{ position:fixed; z-index:1; pointer-events:none; }
+  .ribbon{ top:-8px; left:2px; width:104px; opacity:.85; filter:drop-shadow(0 8px 14px rgba(60,120,170,.25)); }
+  .flower{ right:-46px; bottom:-24px; width:190px; opacity:.95; }
+  .squiggle-tr{ top:-6px; right:-60px; width:250px; opacity:.9; }
+  .squiggle-bl{ left:-60px; bottom:-6px; width:250px; opacity:.9; transform:rotate(180deg); }
+  .stars-tr{ top:64px; right:6%; width:150px; }
+  .stars-bl{ bottom:84px; left:3%; width:140px; }
+
+  .stage{
+    perspective:1200px;
+    position:relative; z-index:2;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    /* phone portrait: tighter frame, book centred like the reference */
+    padding:76px 16px 70px;
+  }
+  /* ---- the book, centred directly on the checker background ---- */
+  .book-stack{
+    position:relative;
+    width:min(360px, 92vw);
+    margin:6px 8px 10px 2px;
+  }
+  /* page block peeking out right + bottom, offset from the cover */
+  .pages{
+    position:absolute; inset:7px -7px -7px 7px;
+    background:
+      repeating-linear-gradient(90deg, #fffdf6 0 2px, #e9e2cf 2px 3px),
+      #fffdf6;
+    border-radius:3px 10px 10px 3px;
+    box-shadow:0 14px 28px rgba(35,15,8,.35);
+  }
+  .pages::after{ /* bottom page lines */
+    content:""; position:absolute; left:4px; right:4px; bottom:2px; height:5px;
+    background:repeating-linear-gradient(0deg, #fffdf6 0 1px, #ddd3ba 1px 2px);
+    border-radius:0 0 10px 10px;
+  }
+  .book{
+    position:relative; z-index:1;
+    aspect-ratio:3 / 4.15; /* portrait book */
+    /* closed cover: dark brown. Once opened (page 2 onward) the whole
+       book face turns white â€” see .book.open below, toggled by script.js */
+    background:linear-gradient(155deg, var(--brown-2), var(--brown) 58%, #160905);
+    border-radius:4px 12px 12px 4px;
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    box-shadow:0 18px 40px rgba(35,15,8,.45), inset 0 0 0 1px rgba(255,255,255,.06);
+    overflow:hidden;
+    perspective:1800px;
+    transition:background .35s ease;
+  }
+  .book.open{
+    background:linear-gradient(160deg, #ffffff, #fdfaf2 55%, #f3ecdc);
+    box-shadow:0 18px 40px rgba(35,15,8,.40), inset 0 0 0 1px rgba(35,15,8,.10), inset 14px 0 28px rgba(35,15,8,.10);
+  }
+  .book.open::after{ border-color:rgba(35,15,8,.35); }
+  /* "For Dima" lives on the cover only â€” inside pages start at the top,
+     where the picture frame now sits */
+  .book.open h1.title{ display:none; }
+  .book.open .page-view{ margin-top:26px; }
+  .book.open .nav-btn{ color:var(--brown); border-color:rgba(35,15,8,.5); background:rgba(35,15,8,.05); }
+  .book.open .nav-btn:hover:not(:disabled), .book.open .nav-btn:active:not(:disabled){ background:var(--brown); color:#fff; }
+  .book.open .page-count{ color:var(--brown); border-color:rgba(35,15,8,.3); background:rgba(255,255,255,.8); }
+  /* spine: thick left edge with hinge crease + highlight */
+  .book .spine{
+    position:absolute; left:0; top:0; bottom:0; width:30px;
+    background:linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 38%, rgba(255,255,255,.14) 62%, rgba(0,0,0,.38) 100%);
+    border-right:1px solid rgba(0,0,0,.5);
+  }
+  .book .spine::after{ /* hinge line where cover bends */
+    content:""; position:absolute; top:8px; bottom:8px; right:7px; width:1px;
+    background:rgba(255,255,255,.22); box-shadow:1px 0 0 rgba(0,0,0,.45);
+  }
+  .book::after{ /* stitched border, inset around the cover face */
+    content:""; position:absolute; inset:14px 14px 14px 42px; border:1px dashed rgba(255,255,255,.35); pointer-events:none;
+    border-radius:2px 8px 8px 2px;
+  }
+  h1.title{
+    position:relative; z-index:2;
+    font-size:clamp(30px, 9vw, 42px); line-height:1.1; font-weight:700; letter-spacing:.01em; text-align:center; color:#fff;
+    /* smaller, sitting high on the cover â€” clear of the spine, leaves the rest of the page free */
+    padding:34px 20px 0 44px;
+    flex:0 0 auto;
+  }
+  /* "by nat" under the cover title; hidden on inside pages like the title */
+  .byline{
+    position:relative; z-index:2;
+    flex:0 0 auto;
+    text-align:center; color:rgba(255,255,255,.85);
+    font-size:15px; font-style:italic; letter-spacing:.14em;
+    padding:8px 20px 0 44px; /* clear of the spine, like the title */
+  }
+  .book.open .byline{ display:none; }
+  .leaf-face .byline{ color:rgba(255,255,255,.85); }
+
+  /* cover page 1: light blue heart centred in the middle */
+  .page.cover-page.active{
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cover-art{ width:52%; max-width:210px; animation:bowFloat 5.5s ease-in-out infinite; filter:drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
+  .cover-art svg{ display:block; width:100%; height:auto; }
+  @keyframes bowFloat{ 0%,100%{ transform:translateY(0) rotate(-1deg); } 50%{ transform:translateY(-8px) rotate(1.6deg); } }
+  .leaf-face .page.cover-page{ display:flex; align-items:center; justify-content:center; }
+
+  /* page area fills the space under the title */
+  .page-view{
+    position:relative; z-index:1;
+    flex:1 1 auto;
+    margin:14px 16px 44px 44px; /* clear of spine + bottom nav */
+    transform-origin:left center;
+  }
+  .page{ display:none; position:absolute; inset:0; }
+  .page.active{ display:block; }
+  .page.content-page.active{
+    display:flex; flex-direction:column; gap:12px;
+    /* sits directly on the opened (white) book face */
+    color:var(--brown);
+    padding:2px 2px 0;
+  }
+
+  /* ---- content page (page 2): picture on top, text below, on white ---- */
+  .page-heading{
+    flex:0 0 auto;
+    font-size:22px; font-weight:700; line-height:1.25; color:var(--brown);
+    outline:none; min-height:28px;
+  }
+  .page-heading:empty::before{
+    content:attr(data-placeholder);
+    color:rgba(35,15,8,.4); font-weight:400; font-style:italic; font-size:16px;
+  }
+  .page-photo{
+    flex:0 0 42%;
+    position:relative;
+    border:2px dashed rgba(35,15,8,.4);
+    border-radius:10px;
+    background:rgba(35,15,8,.04);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .page-photo img{
+    position:absolute; inset:0; width:100%; height:100%;
+    /* contain: the whole photo shows — portrait or landscape, nothing cropped */
+    object-fit:contain; display:none;
+    background:rgba(35,15,8,.05);
+  }
+  /* pages 3-4: thinner bands, text sandwiched between them */
+  .page-photo.photo-band{ flex:0 0 30%; }
+  /* pages 2-4: portrait-shaped slots, centred, taller than wide */
+  .page-photo.photo-portrait{
+    flex:0 0 auto;
+    width:58%; aspect-ratio:3 / 4;
+    align-self:center;
+  }
+  .page-photo.photo-band.photo-portrait{ width:52%; }
+  /* page 5: portrait too, but still small and centred in the middle */
+  .page-photo.photo-small.photo-portrait{ width:44%; flex:0 0 auto; }
+  /* page 5 with no top text box: keep the picture centred on the page */
+  .page[data-page="5"] .page-photo{ margin-top:auto; }
+  .page[data-page="5"] .page-text{ flex:0 0 auto; margin-bottom:auto; }
+  /* page 5: small picture, centred in the middle of the page */
+  .page-photo.photo-small{ flex:0 0 24%; width:56%; align-self:center; }
+  .page-photo.has-photo{ border-style:solid; border-color:var(--brown); }
+  .page-photo.has-photo img{ display:block; }
+  .page-photo.has-photo .photo-hint{ display:none; }
+  .photo-hint{
+    color:rgba(35,15,8,.55); font-size:14px; font-style:italic; text-align:center; padding:12px;
+    pointer-events:none;
+  }
+  .page-text{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    color:var(--brown); font-size:17px; line-height:1.65;
+    outline:none; cursor:text;
+    padding-right:2px;
+  }
+  .page-text,.page-heading{ background:transparent; }
+  .page-text p{ margin:0 0 12px; }
+  .page-text p:last-child{ margin-bottom:0; }
+  .page-text:empty::before{
+    content:attr(data-placeholder);
+    color:rgba(35,15,8,.4); font-style:italic;
+  }
+  .page-text::-webkit-scrollbar{ width:4px; }
+  .page-text::-webkit-scrollbar-thumb{ background:rgba(35,15,8,.3); border-radius:4px; }
+  /* ---- flipping leaf: one page physically rotating from the spine ---- */
+  .flip-leaf{
+    position:absolute; top:0; bottom:0; right:0; left:30px; /* hinged at the spine */
+    z-index:4;
+    pointer-events:none;
+    transform-origin:0 50%;
+    transform-style:preserve-3d;
+    opacity:0; visibility:hidden;
+  }
+  .flip-leaf.flipping{ opacity:1; visibility:visible; }
+  .flip-leaf{ will-change:transform; }
+  /* moving shade across the leaf as it turns, synced to the 800ms flip */
+  .leaf-face::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background:linear-gradient(90deg, rgba(20,8,3,.45) 0%, rgba(20,8,3,.12) 30%, transparent 55%, rgba(20,8,3,.20) 100%);
+  }
+  .flip-leaf.flipping .leaf-front::after{ animation:leafShadeFront .8s cubic-bezier(.45,.02,.2,1) both; }
+  .flip-leaf.flipping .leaf-back::after{ animation:leafShadeBack .8s cubic-bezier(.45,.02,.2,1) both; }
+  @keyframes leafShadeFront{ 0%{opacity:0} 35%{opacity:.85} 70%,100%{opacity:0} }
+  @keyframes leafShadeBack{ 0%,30%{opacity:0} 55%{opacity:.75} 100%{opacity:0} }
+  .leaf-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    border-radius:2px 12px 12px 2px;
+    box-shadow:inset 18px 0 28px rgba(0,0,0,.14), inset 0 0 0 1px rgba(35,15,8,.08);
+  }
+  .leaf-face.leaf-back{ transform:rotateY(180deg); }
+  .leaf-face.cover-face{ background:linear-gradient(155deg, var(--brown-2), var(--brown) 58%, #160905); }
+  .leaf-face.inside-face{ background:linear-gradient(160deg, #ffffff, #fdfaf2 55%, #f3ecdc); }
+  /* cloned page + title inside a leaf face reuse the book layout */
+  .leaf-face .face-page-wrap{
+    flex:1 1 auto; min-height:0;
+    margin:14px 16px 44px 14px; /* leaf already starts right of the spine */
+    position:relative;
+  }
+  .leaf-face.inside-face .face-page-wrap{ margin-top:26px; }
+  .leaf-face .page{
+    display:block; position:relative; inset:auto; height:100%;
+  }
+  .leaf-face .page.content-page{
+    display:flex; flex-direction:column; gap:12px;
+    color:var(--brown); padding:2px 2px 0;
+  }
+  .leaf-face h1.title{ text-align:center; }
+
+  /* ---- page-turn controls: sit inside the cover, design untouched ---- */
+  .book-nav{
+    position:absolute; z-index:3; left:44px; right:14px; bottom:14px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-btn{
+    width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,.10); color:#fff;
+    border:1px solid rgba(255,255,255,.45);
+    font-family:inherit; font-size:19px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease, opacity .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .nav-btn svg{ width:18px; height:18px; display:block; }
+  .nav-btn:hover:not(:disabled), .nav-btn:active:not(:disabled){ background:rgba(255,255,255,.92); color:var(--brown); }
+  .nav-btn:disabled{ opacity:.28; cursor:default; }
+  .page-count{
+    font-size:12px; letter-spacing:.18em; color:rgba(255,255,255,.85);
+    background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px; border-radius:20px; min-width:58px; text-align:center;
+  }
+  /* invisible tap zones on the page edges (phone friendly) */
+  .tap-zone{
+    position:absolute; top:0; bottom:0; width:22%; z-index:2;
+    background:transparent; border:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .tap-zone.prev-zone{ left:30px; }
+  .tap-zone.next-zone{ right:0; }
+
+  /* desktop: same design, a little larger â€” still portrait */
+  /* ================= final touches ================= */
+  ::selection{ background:#230F08; color:#fff; }
+
+  /* gentle living background decorations */
+  .ribbon{ animation:ribbonSway 7s ease-in-out infinite; transform-origin:top center; }
+  @keyframes ribbonSway{ 0%,100%{ transform:rotate(0deg); } 50%{ transform:rotate(2.2deg); } }
+  .stars-tr,.stars-bl{ animation:starTwinkle 3.4s ease-in-out infinite; transform-origin:center; }
+  .stars-bl{ animation-delay:1.4s; }
+  @keyframes starTwinkle{ 0%,100%{ opacity:.75; transform:scale(1); } 50%{ opacity:1; transform:scale(1.07); } }
+  .flower{ animation:flowerBob 6s ease-in-out infinite; transform-origin:center; }
+  @keyframes flowerBob{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-7px) rotate(2deg); } }
+  .squiggle-tr{ animation:squiggleDrift 9s ease-in-out infinite; }
+  @keyframes squiggleDrift{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-8px,6px); } }
+
+  /* ambient floating sparkles (created by script.js) */
+  .ambient-sparkle{
+    position:fixed; z-index:1; pointer-events:none;
+    color:#fff; opacity:0;
+    animation:sparkleFloat linear infinite;
+    text-shadow:0 0 8px rgba(255,255,255,.9);
+  }
+  @keyframes sparkleFloat{
+    0%{ opacity:0; transform:translateY(14px) scale(.6) rotate(0deg); }
+    18%{ opacity:.9; }
+    82%{ opacity:.65; }
+    100%{ opacity:0; transform:translateY(-56px) scale(1.15) rotate(50deg); }
+  }
+
+  /* book entrance + smooth parallax base */
+  .book-stack{ animation:bookIn .95s cubic-bezier(.22,1,.36,1) backwards; will-change:transform; }
+  @keyframes bookIn{ from{ opacity:0; transform:translateY(26px) scale(.97); } to{ opacity:1; transform:none; } }
+
+  /* light sheen sweeping the closed brown cover */
+  .book:not(.open)::before{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.14) 48%, rgba(255,255,255,.03) 55%, transparent 68%);
+    transform:translateX(-120%);
+    animation:coverSheen 7s ease-in-out infinite;
+  }
+  @keyframes coverSheen{ 0%,72%{ transform:translateX(-120%); } 92%,100%{ transform:translateX(120%); } }
+
+  /* page contents glide in, staggered, each time a page lands */
+  .book > .page-view .page.active > *{ animation:pageIn .55s cubic-bezier(.22,1,.36,1) both; }
+  .book > .page-view .page.active > *:nth-child(2){ animation-delay:.07s; }
+  .book > .page-view .page.active > *:nth-child(3){ animation-delay:.14s; }
+  @keyframes pageIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+  /* buttons: springy press + arrow nudge */
+  .nav-btn{ transition:background .18s ease, color .18s ease, opacity .18s ease, transform .18s cubic-bezier(.34,1.56,.64,1); }
+  .nav-btn:hover:not(:disabled){ transform:scale(1.1); }
+  .nav-btn:active:not(:disabled){ transform:scale(.92); }
+  #nextBtn:hover:not(:disabled) svg{ animation:nudgeRight .6s ease-in-out infinite; }
+  #prevBtn:hover:not(:disabled) svg{ animation:nudgeLeft .6s ease-in-out infinite; }
+  @keyframes nudgeRight{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(2.5px); } }
+  @keyframes nudgeLeft{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(-2.5px); } }
+  .nav-btn:focus-visible,.page-photo:focus-visible,.page-text:focus-visible,.page-heading:focus-visible{
+    outline:2px solid #22B8F0; outline-offset:2px;
+  }
+
+  /* flipping leaf casts a moving shadow */
+  .flip-leaf.flipping{ filter:drop-shadow(10px 14px 14px rgba(20,8,3,.35)); }
+
+  @media (prefers-reduced-motion: reduce){
+    .ribbon,.stars-tr,.stars-bl,.flower,.squiggle-tr,.book:not(.open)::before,
+    .book > .page-view .page.active > *, .ambient-sparkle{ animation:none !important; }
+    .book-stack{ animation:none; }
+  }
+
+  @media (min-width:560px){
+    body{ background-size:auto,auto,72px 72px; }
+    .ribbon{ width:150px; left:6px; }
+    .flower{ width:270px; right:-30px; }
+    .squiggle-tr{ width:340px; right:-6px; }
+    .squiggle-bl{ width:340px; left:-6px; }
+    .stars-tr{ width:230px; right:12%; top:90px; }
+    .stars-bl{ width:210px; left:5%; bottom:110px; }
+    .stage{ padding:110px 20px 90px; }
+    .book-stack{ width:min(420px, 92vw); }
+    h1.title{ font-size:48px; }
+  }
